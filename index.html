@@ -24,11 +24,14 @@
     <div class="wrap">
       <a class="wordmark" href="#top">Harsha Vennela<span>.</span></a>
       <nav class="site-nav" aria-label="Sections">
-        <ul>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" hidden>
+          <span class="menu-icon" aria-hidden="true"></span>Menu
+        </button>
+        <ul id="site-menu">
           <li><a href="#work">Work</a></li>
-          <li class="optional"><a href="#experience">Experience</a></li>
-          <li class="optional"><a href="#skills">Skills</a></li>
-          <li class="optional"><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -281,7 +284,7 @@
               <div><dt>Studying for</dt><dd>AWS Data Engineer Associate</dd></div>
               <div><dt>Outside work</dt><dd>Badminton, photography, streaming</dd></div>
             </dl>
-            <p class="actions"><a class="btn btn-quiet" href="https://www.youtube.com/@AechWorks">Watch my streams on YouTube</a></p>
+            <p class="actions"><a class="btn btn-quiet" href="https://www.youtube.com/@AechWorks" target="_blank" rel="noopener noreferrer">Watch my streams on YouTube<span class="visually-hidden"> (opens in a new tab)</span></a></p>
           </div>
           <div>
             <h3>Education</h3>

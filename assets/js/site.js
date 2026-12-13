@@ -124,9 +124,26 @@ if (fine && !reduce) {
   requestAnimationFrame(follow);
 }
 
-// Skill cards: flip on click or Enter as well as hover.
+// Skill cards: hovering shows the back, moving away shows the front,
+// and a click, tap, Enter or Space always toggles between the two.
 document.querySelectorAll(".flip").forEach((card) => {
   const toggle = () => card.classList.toggle("flipped");
+  if (fine) {
+    card.addEventListener("pointerenter", () => card.classList.add("flipped"));
+    card.addEventListener("pointerleave", () => card.classList.remove("flipped"));
+  }
   card.addEventListener("click", toggle);
   card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
 });
+
+// Mobile menu.
+const menuBtn = document.querySelector(".menu-btn");
+const menu = document.getElementById("site-menu");
+if (menuBtn && menu) {
+  menuBtn.hidden = false;
+  const setOpen = (open) => { menu.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", String(open)); };
+  menuBtn.addEventListener("click", () => setOpen(menuBtn.getAttribute("aria-expanded") !== "true"));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { setOpen(false); menuBtn.focus(); } });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".site-nav")) setOpen(false); });
+}
