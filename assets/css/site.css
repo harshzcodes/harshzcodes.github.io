@@ -27,7 +27,7 @@
   --display: "Chakra Petch", "Schibsted Grotesk", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --measure: 66ch;
-  --wrap: 120rem;   /* widest the content gets */
+  --wrap: 105rem;   /* widest the content gets */
   --gutter: clamp(1.25rem, 3vw, 4rem);   /* space at the left and right edges */
   --cut: 12px;   /* corner cut on buttons */
 }
@@ -114,12 +114,10 @@ main, .site-footer { position: relative; z-index: 1; }
   filter: drop-shadow(0 0 4px rgba(255, 90, 95, 0.7));
 }
 
-/* ---- Glass panels with a cursor light and optional tilt ---- */
+/* ---- Glass panels with optional tilt ---- */
 .panel { background: var(--bg-2); border: 1px solid var(--line); backdrop-filter: blur(6px); }
-.fx { --mx: 50%; --my: 0%; --rx: 0deg; --ry: 0deg; }
+.fx { --rx: 0deg; --ry: 0deg; }
 .fx > * { position: relative; z-index: 1; }
-.motion .fx::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 300ms ease; background: radial-gradient(24rem circle at var(--mx) var(--my), rgba(255, 90, 95, 0.13), transparent 60%); }
-.motion .fx:hover::after { opacity: 1; }
 .motion .tilt { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 300ms ease, border-color 300ms ease; will-change: transform; }
 .motion .tilt:hover { transition: transform 60ms linear, border-color 300ms ease; border-color: rgba(255, 90, 95, 0.5); }
 
@@ -314,6 +312,7 @@ html:not(.motion) .flip { cursor: default; }
 .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
 @media (max-width: 52rem) { .about { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
 .about .lead { font-size: clamp(1.2rem, 2.3vw, 1.5rem); line-height: 1.45; margin: 0 0 1.25rem; }
+.about .profile + .actions { margin-top: 1lh; }
 .profile { margin: 2rem 0 0; padding: 1.25rem 1.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; }
 .profile dt { font-size: 0.82rem; color: var(--ink-2); }
 .profile dd { margin: 0.1rem 0 0; font-weight: 600; }
@@ -330,10 +329,6 @@ html:not(.motion) .flip { cursor: default; }
 
 .site-footer { padding-block: 2rem 3rem; color: var(--ink-2); font-size: 0.9rem; }
 .site-footer .wrap { border-top: 1px solid var(--line); padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; }
-
-/* ---- Cursor glow (mouse only, added by script) ---- */
-.cursor-glow { position: fixed; left: 0; top: 0; width: 500px; height: 500px; border-radius: 50%; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 400ms ease; background: radial-gradient(circle, rgba(255, 90, 95, 0.12), transparent 65%); }
-.cursor-glow.on { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

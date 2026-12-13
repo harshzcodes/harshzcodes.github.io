@@ -106,7 +106,8 @@ if (rotator) {
   } else {
     const glyphs = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/<>#%&";
     let index = 0, visible = true;
-    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(rotator);
+    // Watch the whole line (a block), not the inline word: Safari can misreport inline elements.
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(rotator.closest(".builds"));
     const decodeTo = (word) => {
       const start = performance.now();
       const frame = (now) => {
@@ -129,39 +130,19 @@ if (rotator) {
   }
 }
 
-// Cards: tilt and a light that follows the cursor (mouse only).
+// Cards: tilt toward the cursor (mouse only).
 if (fine && !reduce) {
-  document.querySelectorAll(".fx").forEach((card) => {
-    const tilt = card.classList.contains("tilt");
+  document.querySelectorAll(".tilt").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-      card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-      if (tilt) {
-        card.style.setProperty("--ry", `${((x - 0.5) * 10).toFixed(2)}deg`);
-        card.style.setProperty("--rx", `${((0.5 - y) * 8).toFixed(2)}deg`);
-      }
+      card.style.setProperty("--ry", `${((x - 0.5) * 10).toFixed(2)}deg`);
+      card.style.setProperty("--rx", `${((0.5 - y) * 8).toFixed(2)}deg`);
     });
     card.addEventListener("pointerleave", () => {
       card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
     });
   });
-
-  // Cursor glow.
-  const glow = document.createElement("div");
-  glow.className = "cursor-glow";
-  glow.setAttribute("aria-hidden", "true");
-  document.body.append(glow);
-  let gx = innerWidth / 2, gy = innerHeight / 3, tx = gx, ty = gy;
-  addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; glow.classList.add("on"); }, { passive: true });
-  document.addEventListener("pointerleave", () => glow.classList.remove("on"));
-  const follow = () => {
-    gx += (tx - gx) * 0.18; gy += (ty - gy) * 0.18;
-    glow.style.transform = `translate(${gx - 250}px, ${gy - 250}px)`;
-    requestAnimationFrame(follow);
-  };
-  requestAnimationFrame(follow);
 }
 
 // Skill cards: hovering shows the back, moving away shows the front,
