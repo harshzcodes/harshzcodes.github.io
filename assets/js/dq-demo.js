@@ -71,7 +71,7 @@ async function run() {
   });
   const paint = (fi, i) => cellSets[fi][i].classList.add(files[fi].report.rejected[i] ? "no" : "ok");
   const all = files.flatMap((f, fi) => f.data.rows.map((_, i) => [fi, i]));
-  if (reduceMotion.matches) all.forEach(([fi, i]) => paint(fi, i));
+  if (reduceMotion.matches || document.hidden) all.forEach(([fi, i]) => paint(fi, i));
   else await new Promise((done) => {
     let k = 0;
     const step = () => {
