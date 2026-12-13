@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0b12">
+  <title>Sai Harsha Vennela, data engineer</title>
+  <meta name="description" content="Sai Harsha Vennela is a data engineer in Dallas who builds AWS pipelines and data quality checks for healthcare data. Try his data quality framework live in your browser.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/site.js"></script>
+  <script type="module" src="assets/js/banner.js"></script>
+  <script type="module" src="assets/js/dq-demo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="#top">Harsha Vennela<span>.</span></a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li class="optional"><a href="#experience">Experience</a></li>
+          <li class="optional"><a href="#skills">Skills</a></li>
+          <li class="optional"><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <div class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <h1><span class="visually-hidden">Sai Harsha Vennela</span><span data-decode aria-hidden="true">Sai Harsha Vennela</span></h1>
+          <p class="role"><strong>Data engineer in Dallas.</strong> I build the pipelines and quality checks that make healthcare data trustworthy before it reaches a dashboard.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#dq-demo">Run my data quality checks</a>
+            <a class="btn btn-quiet" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <figure class="scene panel hud">
+          <canvas id="gate" role="img" aria-label="Animation: records travel toward a red quality gate. Most pass through in green; some are diverted to a quarantine lane in amber."></canvas>
+          <dl class="hud-stats" aria-hidden="true">
+            <div><dt>Records checked</dt><dd id="hud-total">0</dd></div>
+            <div><dt>Quarantined</dt><dd id="hud-held" class="s-hold">0</dd></div>
+            <div><dt>Pass rate</dt><dd id="hud-rate" class="s-pass">–</dd></div>
+          </dl>
+          <figcaption>Counts come from the animation above, not from real data.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ================= SELECTED WORK ================= -->
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="work-title">Selected work</h2>
+        </div>
+
+        <!-- Case study 1: data quality framework (with live demo) -->
+        <article class="case panel hud fx" aria-labelledby="dq-title">
+          <div class="case-intro">
+            <div class="prose">
+              <h3 id="dq-title">A quality gate that stops bad data before the warehouse</h3>
+              <p class="where">Personal project, 2026</p>
+              <p>Bad records usually surface weeks later, in a dashboard someone already trusted. I built a framework that checks every incoming CSV against rules kept in a YAML config, loads the clean rows into DuckDB, and sets the rest aside with the exact reason they failed.</p>
+              <p>Every rule result is stored as data, so quality can be trended run over run with SQL: which rules failed, which got fixed, and which files arrived with a broken schema.</p>
+            </div>
+            <dl class="facts">
+              <div><dt>Built with</dt><dd>Python, Pandas, SQL, DuckDB, pytest</dd></div>
+              <div><dt>Rules</dt><dd>9 reusable rule types. A new data feed needs config, not code.</dd></div>
+              <div><dt>On the sample data</dt><dd>18.6% of records quarantined on a messy day, 1.6% on a clean one</dd></div>
+              <div><dt>Code</dt><dd><a href="https://github.com/harshzcodes/dq-framework">github.com/harshzcodes/dq-framework</a></dd></div>
+            </dl>
+          </div>
+
+          <div class="demo" id="dq-demo">
+            <h4 class="visually-hidden">Interactive demo</h4>
+            <p class="prose">Try it here. This runs the project's own rules on its sample files, right in your browser, and gives the same results as the Python version. Switch a rule off to see what would have slipped through. The files are synthetic retail data generated by the project, not real customer data.</p>
+            <div class="demo-controls">
+              <fieldset>
+                <legend>Input files</legend>
+                <label class="choice"><input type="radio" name="batch" value="batch_1" checked> January <small>(4 files, messy)</small></label>
+                <label class="choice"><input type="radio" name="batch" value="batch_2"> February <small>(2 files, cleaner)</small></label>
+              </fieldset>
+              <button class="btn btn-primary" id="dq-run" type="button">Run checks again</button>
+            </div>
+            <div class="wall"></div>
+            <p class="summary" aria-live="polite"></p>
+            <div class="results">
+              <div>
+                <h4>Rules</h4>
+                <p class="hint">Each rule passes or fails per run. Untick one to turn it off.</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Rule results">
+                  <table id="dq-rules">
+                    <thead><tr><th scope="col"><span class="visually-hidden">On</span></th><th scope="col">Rule</th><th scope="col" class="num">Rows failed</th><th scope="col">Result</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h4>Quarantine</h4>
+                <p class="hint">Rejected records keep their file, line and reason.</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Quarantined records">
+                  <table id="dq-quarantine">
+                    <thead><tr><th scope="col">File and line</th><th scope="col">Failed rules</th><th scope="col">Evidence</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <p><button class="btn btn-quiet" id="dq-more" type="button" hidden>Show all</button></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case study 2: Molina Healthcare -->
+        <article class="case panel hud fx" aria-labelledby="molina-title">
+          <div class="prose">
+            <h3 id="molina-title">Healthcare claims pipelines on AWS</h3>
+            <p class="where">Molina Healthcare, through Infosys. March 2023 to now.</p>
+            <p>I build and maintain the ETL/ELT pipelines that move healthcare claims and member records into the enterprise data warehouse, check them on the way in, and turn them into dashboards that operations and leadership use. When a feed breaks or a number looks wrong, I lead the root cause analysis.</p>
+          </div>
+          <ol class="pipeline reveal" aria-label="Pipeline stages">
+            <li><b>Ingest</b><span class="tech">Amazon S3</span><span class="note">50M+ records a month</span></li>
+            <li><b>Transform</b><span class="tech">Python, PySpark, SQL on Glue and Lambda</span><span class="note">35% faster runtime</span></li>
+            <li><b>Validate</b><span class="tech">Automated rule framework</span><span class="note">200+ validation rules</span></li>
+            <li><b>Store</b><span class="tech">Redshift, Snowflake</span><span class="note">99% SLA on critical feeds</span></li>
+            <li><b>Report</b><span class="tech">Power BI, Tableau</span><span class="note">30+ KPIs tracked</span></li>
+          </ol>
+          <dl class="metrics reveal">
+            <div><dt>ETL/ELT pipelines built and maintained</dt><dd data-count>15+</dd></div>
+            <div><dt>healthcare claims and member records processed each month</dt><dd data-count>50M+</dd></div>
+            <div><dt>shorter average pipeline runtime, with about 20% lower compute cost</dt><dd data-count>35%</dd></div>
+            <div><dt>fewer downstream data defects after the validation framework</dt><dd data-count>40%</dd></div>
+            <div><dt>fewer production incidents, at 99% SLA adherence</dt><dd data-count>30%</dd></div>
+            <div><dt>analyst hours saved each week by replacing Excel reporting</dt><dd data-count>~15</dd></div>
+            <div><dt>better identification of high-cost claim drivers with machine learning (scikit-learn)</dt><dd data-count>18%</dd></div>
+            <div><dt>less manual review, from an LLM/RAG prototype that extracts fields from documents</dt><dd data-count>50%</dd></div>
+          </dl>
+          <p class="footnote">The code and data from this work are confidential, so none of it is shown here. The data quality demo above uses the same approach on public sample data.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= IN PROGRESS ================= -->
+    <section id="now" aria-labelledby="now-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="now-title">In progress</h2>
+          <p>What I'm building and learning right now. These will move up to Selected work when they ship.</p>
+        </div>
+        <div class="cards stagger reveal">
+          <article class="card panel hud fx tilt">
+            <p class="status">Building</p>
+            <h3>Healthcare data pipeline on AWS</h3>
+            <p>A personal pipeline that lands healthcare-style sample data in S3, catalogs it with Glue and queries it with Athena.</p>
+            <div class="meter" aria-hidden="true"></div>
+          </article>
+          <article class="card panel hud fx tilt">
+            <p class="status">Building</p>
+            <h3>AI/ML project</h3>
+            <p>A machine learning project for this portfolio. Code and a write-up will be here when it's ready.</p>
+            <div class="meter" aria-hidden="true"></div>
+          </article>
+          <article class="card panel hud fx tilt">
+            <p class="status">Studying</p>
+            <h3>AWS Certified Data Engineer – Associate</h3>
+            <p>Preparing for the AWS Data Engineer Associate exam to back up the cloud work above.</p>
+            <div class="meter" aria-hidden="true"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="exp-title">Experience</h2>
+        </div>
+        <ol class="timeline">
+          <li>
+            <time>Mar 2023 to now</time>
+            <div>
+              <h3>Technology Analyst / Senior Data Analyst</h3>
+              <p class="org">Infosys, working for Molina Healthcare</p>
+              <ul>
+                <li>Builds and runs AWS pipelines for healthcare claims and member data, from S3 to Redshift and Snowflake.</li>
+                <li>Designed the automated data quality checks and documented lineage and business definitions for critical tables.</li>
+                <li>Delivers Power BI and Tableau dashboards, and applies machine learning and LLM/RAG tools to claims and document data.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <time>Nov 2019 to Dec 2020</time>
+            <div>
+              <h3>Data Analyst</h3>
+              <p class="org">Amazon</p>
+              <ul>
+                <li>Wrote and optimized SQL for operational reporting.</li>
+                <li>Automated data extraction, cleansing and validation with Python.</li>
+                <li>Built Power BI and Tableau dashboards of operational KPIs, and added reconciliation checks for missing and duplicate records.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="skills-title">Skills</h2>
+          <p>Grouped by what I use them for. Hover over or select a card to see where I've used it.</p>
+        </div>
+        <div class="skills stagger reveal">
+          <div class="flip" tabindex="0">
+            <div class="flip-inner">
+              <div class="face front panel hud"><h3>Data engineering</h3><p><strong>Python, PySpark, SQL</strong>, ETL/ELT design, Spark tuning with partitioning and incremental loads, data modeling.</p><span class="turn" aria-hidden="true">Where I've used it</span></div>
+              <div class="face back panel hud"><h3>Data engineering: where I've used it</h3><p>Building and tuning the claims pipelines at Molina Healthcare.</p></div>
+            </div>
+          </div>
+          <div class="flip" tabindex="0">
+            <div class="flip-inner">
+              <div class="face front panel hud"><h3>Cloud and warehouses</h3><p><strong>AWS</strong> (S3, Glue, Lambda, Redshift, Athena), <strong>Snowflake</strong>, DuckDB, PostgreSQL, MySQL.</p><span class="turn" aria-hidden="true">Where I've used it</span></div>
+              <div class="face back panel hud"><h3>Cloud and warehouses: where I've used it</h3><p>AWS, Redshift and Snowflake at Molina. DuckDB in my data quality framework, and S3, Glue and Athena in my AWS pipeline project.</p></div>
+            </div>
+          </div>
+          <div class="flip" tabindex="0">
+            <div class="flip-inner">
+              <div class="face front panel hud"><h3>Data quality and governance</h3><p><strong>Validation rules</strong>, profiling, reconciliation, lineage, metadata, HIPAA-aligned practices.</p><span class="turn" aria-hidden="true">Where I've used it</span></div>
+              <div class="face back panel hud"><h3>Data quality and governance: where I've used it</h3><p>The validation framework at Molina, reconciliation checks at Amazon, and the data quality framework on this page.</p></div>
+            </div>
+          </div>
+          <div class="flip" tabindex="0">
+            <div class="flip-inner">
+              <div class="face front panel hud"><h3>Analytics and BI</h3><p><strong>Power BI, Tableau</strong>, Pandas, exploratory and statistical analysis, KPI design.</p><span class="turn" aria-hidden="true">Where I've used it</span></div>
+              <div class="face back panel hud"><h3>Analytics and BI: where I've used it</h3><p>Operations and leadership dashboards at Molina, and operational KPI dashboards at Amazon.</p></div>
+            </div>
+          </div>
+          <div class="flip" tabindex="0">
+            <div class="flip-inner">
+              <div class="face front panel hud"><h3>Machine learning and GenAI</h3><p><strong>scikit-learn</strong>, LLMs, RAG, prompt engineering, model evaluation.</p><span class="turn" aria-hidden="true">Where I've used it</span></div>
+              <div class="face back panel hud"><h3>Machine learning and GenAI: where I've used it</h3><p>Finding high-cost claim drivers and an LLM/RAG document extraction prototype at Molina.</p></div>
+            </div>
+          </div>
+          <div class="flip" tabindex="0">
+            <div class="flip-inner">
+              <div class="face front panel hud"><h3>How I work</h3><p><strong>Agile sprints</strong>, Git, CI/CD, pytest, clear documentation.</p><span class="turn" aria-hidden="true">Where I've used it</span></div>
+              <div class="face back panel hud"><h3>How I work: where I've used it</h3><p>Owning deliverables from requirements to production support, and presenting findings to technical and non-technical people.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="about-title">About</h2>
+        </div>
+        <div class="about">
+          <div class="prose">
+            <p class="lead">I came to data engineering through computer science and analytics, and I've worked on both sides: building the pipelines, and using the data they deliver.</p>
+            <p>Outside work, I'm an intermediate badminton player, a professional photographer, and a gamer who sometimes streams on YouTube. I care about fighting hunger and supporting people experiencing homelessness, and I give to community fundraisers when I can.</p>
+            <dl class="profile panel hud">
+              <div><dt>Based in</dt><dd>Dallas, Texas</dd></div>
+              <div><dt>Focus</dt><dd>Data engineering and data quality</dd></div>
+              <div><dt>Studying for</dt><dd>AWS Data Engineer Associate</dd></div>
+              <div><dt>Outside work</dt><dd>Badminton, photography, streaming</dd></div>
+            </dl>
+            <p class="actions"><a class="btn btn-quiet" href="https://www.youtube.com/@AechWorks">Watch my streams on YouTube</a></p>
+          </div>
+          <div>
+            <h3>Education</h3>
+            <ul class="plain">
+              <li>MS in Computer Science<small>Northwest Missouri State University, 2021 to 2022</small></li>
+              <li>BE in Computer Science<small>Lovely Professional University, 2015 to 2019</small></li>
+            </ul>
+            <h3>Certifications</h3>
+            <ul class="plain">
+              <li>SQL (Advanced)<small>HackerRank, 2024</small></li>
+              <li>Agile Project Management<small>Alison, 2024</small></li>
+              <li>Unqork Novice Configurator<small>Unqork, 2024</small></li>
+              <li>Java<small>HackerRank, 2023</small></li>
+              <li>Python<small>HackerRank, 2021</small></li>
+              <li>Alteryx Designer Core<small>Alteryx, 2021</small></li>
+              <li>Google Data Analytics Professional Certificate<small>Google, 2020</small></li>
+              <li>Data Science college program<small>upGrad, 2019</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact panel hud fx">
+          <div class="section-head reveal">
+            <h2 id="contact-title">Let's talk</h2>
+            <p>I'm looking for data engineering and analytics roles. Email is the best way to reach me.</p>
+          </div>
+          <a class="big" href="mailto:harshasaivennela@gmail.com">harshasaivennela@gmail.com</a>
+          <ul>
+            <li><a class="btn btn-quiet" href="https://www.linkedin.com/in/sai-harsha-vennela/">LinkedIn</a></li>
+            <li><a class="btn btn-quiet" href="https://github.com/harshzcodes">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Sai Harsha Vennela</span>
+      <span>Hand-built with HTML, CSS and JavaScript. No cookies, no tracking.</span>
+    </div>
+  </footer>
+</body>
+</html>
