@@ -89,6 +89,46 @@ if (name && !reduce) {
   requestAnimationFrame(frame);
 }
 
+// Hero: "I build ___" cycles through its words with the same decode effect.
+const rotator = document.querySelector(".rotate[data-words]");
+if (rotator) {
+  const words = rotator.dataset.words.split("|");
+  // Show a phrase with its verb in the body color and the rest in red.
+  const show = (phrase) => {
+    const [verb, ...rest] = phrase.split(" ");
+    const v = document.createElement("span");
+    v.className = "verb";
+    v.textContent = verb;
+    rotator.replaceChildren(v, ` ${rest.join(" ")}`);
+  };
+  if (reduce) {
+    rotator.textContent = `${words.slice(0, -1).join(", ")} and ${words.at(-1)}.`;
+  } else {
+    const glyphs = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/<>#%&";
+    let index = 0, visible = true;
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(rotator);
+    const decodeTo = (word) => {
+      const start = performance.now();
+      const frame = (now) => {
+        const t = now - start;
+        let out = "", done = true;
+        [...word].forEach((ch, i) => {
+          if (ch === " " || t > 120 + i * 40) out += ch;
+          else { out += glyphs[(Math.random() * glyphs.length) | 0]; done = false; }
+        });
+        if (done) show(word);
+        else { rotator.textContent = out; requestAnimationFrame(frame); }
+      };
+      requestAnimationFrame(frame);
+    };
+    setInterval(() => {
+      if (!visible || document.hidden) return;
+      index = (index + 1) % words.length;
+      decodeTo(words[index]);
+    }, 2400);
+  }
+}
+
 // Cards: tilt and a light that follows the cursor (mouse only).
 if (fine && !reduce) {
   document.querySelectorAll(".fx").forEach((card) => {
