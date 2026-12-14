@@ -61,6 +61,24 @@ main, .site-footer { position: relative; z-index: 1; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; }
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--red), var(--hold)); transform-origin: left; transform: scaleX(0); box-shadow: 0 0 10px var(--red); }
 .wordmark { font: 700 1.1rem var(--display); text-decoration: none; letter-spacing: 0.01em; }
+/* Welcome note in the middle of the header, with a red glow like the progress bar. */
+.welcome {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; padding: 0.35rem 1.4rem;
+  font: 600 1rem var(--display); letter-spacing: 0.04em; white-space: nowrap; color: #fff;
+  text-shadow: 0 0 10px rgba(255, 90, 95, 0.9), 0 0 24px rgba(255, 90, 95, 0.55);
+  background: radial-gradient(closest-side, rgba(255, 90, 95, 0.22), transparent);
+}
+.welcome::after {
+  content: ""; position: absolute; left: 1.4rem; right: 1.4rem; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--red), var(--hold), var(--red), transparent);
+  box-shadow: 0 0 10px var(--red);
+}
+.motion .welcome { animation: welcome-glow 3.2s ease-in-out infinite; }
+/* Hide the welcome note once the page scrolls; it returns at the top. */
+.welcome { transition: opacity 300ms ease, transform 300ms ease, visibility 300ms; }
+.site-header.scrolled .welcome { opacity: 0; visibility: hidden; transform: translate(-50%, -90%); }
+@keyframes welcome-glow { 50% { text-shadow: 0 0 14px rgba(255, 90, 95, 1), 0 0 34px rgba(255, 90, 95, 0.7); } }
+@media (max-width: 68rem) { .welcome { display: none; } }
 .wordmark span { color: var(--red); }
 .site-nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
 .site-nav a { position: relative; text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: 0.95rem; padding-block: 0.6rem; }
@@ -148,7 +166,7 @@ html:not(.motion) .builds .caret { display: none; }
 .scene figcaption { font-size: 0.8rem; color: var(--ink-2); padding: 0.5rem 0.9rem 0.2rem; }
 
 /* ---- Sections ---- */
-section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+section { padding-block: clamp(2rem, 4vw, 3rem); }
 .section-head { margin-bottom: 2.25rem; }
 .section-head h2 { position: relative; display: inline-block; color: var(--red); font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.02; letter-spacing: -0.01em; margin: 0; font-weight: 700; text-shadow: 0 0 24px rgba(255, 90, 95, 0.35); }
 .section-head p { margin: 0.6rem 0 0; color: var(--ink-2); max-width: var(--measure); }
